@@ -1,7 +1,17 @@
 [workspace]
-members = [ "cli", "native/libjava", "native/libjdk", "native/registry", "parser", "vm"]
+members = [ "cli",
+    "native/libjava",
+    "native/libjdk",
+    "native/registry",
+    "parser",
+    "sumatra_procs",
+    "vm"
+]
 resolver = "2"
 
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
 
 [workspace.dependencies]
 log = "0.4.22"
