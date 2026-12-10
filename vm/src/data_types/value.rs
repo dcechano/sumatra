@@ -5,6 +5,8 @@ use crate::data_types::{
     object::ObjRef,
 };
 
+use super::AsTypeStr;
+
 #[derive(Default, Debug, Clone)]
 pub enum Value {
     #[default]
@@ -53,6 +55,26 @@ impl Value {
             Value::StringConst(_) => matches!(other, Value::StringConst(_)),
             Value::MethodHandle { .. } => matches!(other, Value::MethodHandle { .. }),
             Value::MethodType(_) => matches!(other, Value::MethodType(_)),
+        }
+    }
+}
+
+impl AsTypeStr for Value {
+    fn as_type_str(&self) -> &str {
+        match self {
+            Value::Null => "null",
+            Value::Byte(_) => "byte",
+            Value::Double(_) => "double",
+            Value::Dynamic { .. } => "dynamic method handle",
+            Value::Float(_) => "float",
+            Value::Int(_) => "int",
+            Value::Long(_) => "long",
+            Value::MethodHandle { .. } => "method handle",
+            Value::MethodType(_) => "method type",
+            Value::ReturnAddress(_) => "return address",
+            Value::Ref(_) => "ref",
+            Value::Short(_) => "short",
+            Value::StringConst(_) => "string",
         }
     }
 }

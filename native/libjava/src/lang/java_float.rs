@@ -19,7 +19,5 @@ pub fn JAVA_LANG_FLOAT_float_to_raw_int_bits(
         vm_error!("Expected float as first arg in JAVA_LANG_FLOAT_float_to_raw_int_bits");
     };
 
-    Ok(Some(Value::Int(unsafe {
-        std::mem::transmute::<f32, i32>(float)
-    })))
+    Ok(Some(Value::Int(float.to_bits() as i32)))
 }

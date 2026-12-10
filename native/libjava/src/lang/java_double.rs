@@ -8,7 +8,6 @@ use sumatra_vm::{
 pub(crate) const DOUBLE_TO_RAW_LONG_BITS_SIG: &str = "doubleToRawLongBits(D)J";
 pub(crate) const LONG_BITS_TO_DOUBLE_SIG: &str = "longBitsToDouble(J)D";
 
-#[allow(clippy::transmute_float_to_int)]
 #[no_mangle]
 pub fn JAVA_LANG_DOUBLE_double_to_raw_long_bits(
     _: &mut VM,
@@ -21,12 +20,9 @@ pub fn JAVA_LANG_DOUBLE_double_to_raw_long_bits(
         vm_error!("Expected double as first arg in JAVA_LANG_DOUBLE_double_to_raw_long_bits");
     };
 
-    Ok(Some(Value::Long(unsafe {
-        std::mem::transmute::<f64, i64>(double)
-    })))
+    Ok(Some(Value::Long(double.to_bits() as i64)))
 }
 
-#[allow(clippy::transmute_int_to_float)]
 #[no_mangle]
 pub fn JAVA_LANG_DOUBLE_long_bits_to_double(
     _: &mut VM,
@@ -39,7 +35,5 @@ pub fn JAVA_LANG_DOUBLE_long_bits_to_double(
         vm_error!("Expected long as first arg in JAVA_LANG_DOUBLE_long_bits_to_double");
     };
 
-    Ok(Some(Value::Double(unsafe {
-        std::mem::transmute::<i64, f64>(long)
-    })))
+    Ok(Some(Value::Double(f64::from_bits(long.cast_unsigned()))))
 }

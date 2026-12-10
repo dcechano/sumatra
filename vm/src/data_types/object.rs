@@ -45,6 +45,10 @@ impl ObjRef {
         unsafe { (*self.0).get_field(name) }
     }
 
+    pub fn get_field_offset(&self, name: &str) -> Result<usize> {
+        unsafe { (*self.0).get_field_offset(name) }
+    }
+
     /// Get the inner value. Returned as a *const to emphasize that
     /// this return type should NOT be modified except by the GC.
     /// SAFETY: Nothing can be done to the pointer that would invalidate it,

@@ -1,8 +1,12 @@
 use sumatra_vm::{
-    data_types::{object::ObjRef, value::Value},
+    data_types::{
+        object::ObjRef,
+        value::{RefType, Value},
+    },
     native::NativeMethod,
     result::Result,
     vm::VM,
+    vm_error,
 };
 
 const NATIVES: [(&str, NativeMethod); 67] = [
@@ -620,11 +624,42 @@ fn JDK_INTERNAL_MISC_UNSAFE_object_field_offset0(
 
 #[no_mangle]
 fn JDK_INTERNAL_MISC_UNSAFE_object_field_offset1(
-    _: &mut VM,
-    _: Option<ObjRef>,
-    _: Vec<Value>,
+    vm: &mut VM,
+    _this: Option<ObjRef>,
+    args: Vec<Value>,
 ) -> Result<Option<Value>> {
-    todo!()
+    assert_eq!(args.len(), 2);
+
+    let Value::Ref(RefType::Object(class)) = args[0] else {
+        vm_error!("Expected Object for JDK_INTERNAL_MISC_UNSAFE_object_field_offset1");
+    };
+
+    let class_name = vm.heap().class_name(class);
+    println!("Class name was: {class_name}");
+
+    let Value::Ref(RefType::Object(string)) = args[1] else {
+        vm_error!("Expected Object for JDK_INTERNAL_MISC_UNSAFE_object_field_offset1");
+    };
+
+    let Value::Ref(RefType::Array(bytes)) = string.get_field("value")? else {
+        vm_error!("Expected Array for String.data");
+    };
+
+    let bytes_array = bytes.get_all();
+    let field = bytes_array
+        .iter()
+        .map(|byte| {
+            let Value::Byte(byte) = byte else {
+                vm_error!("Expected Byte for String.data");
+            };
+            Ok(char::from(*byte as u8))
+        })
+        .collect::<Result<String>>()?;
+
+    // Incorrect. This grabs the offset off the object but we need to get the object
+    // based on the class.
+    let offset = class.get_field_offset(&field)?;
+    Ok(Some(Value::Int(offset as i32)))
 }
 
 #[no_mangle]
