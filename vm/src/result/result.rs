@@ -7,7 +7,7 @@ pub type Result<T> = core::result::Result<T, Error>;
 
 #[derive(Debug, Clone)]
 pub enum Error {
-    JavaException,
+    JavaException(String),
     VMError(String),
     ParseError(String),
     ClassValidation,

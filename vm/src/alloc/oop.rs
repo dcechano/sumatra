@@ -1,6 +1,6 @@
 use std::{
     alloc,
-    alloc::{handle_alloc_error, Layout},
+    alloc::{Layout, handle_alloc_error},
     fmt::{Debug, Display, Formatter},
     marker::PhantomData,
     ptr,
@@ -66,6 +66,13 @@ impl<T: AllocType> HeapAlloc<T> {
         unsafe { Ok(self.fields.add(*offset)) }
     }
 
+    #[inline]
+    pub(crate) fn get_field_offset(&self, name: &str) -> Result<usize> {
+        match self.header.fields.get(name) {
+            Some(offset) => Ok(*offset),
+            None => vm_error!("No field with name: {name}"),
+        }
+    }
     #[inline]
     pub(crate) fn set_field(&mut self, name: &str, data: Value) -> Result<()> {
         let field = self.get_field_inner(name)?;

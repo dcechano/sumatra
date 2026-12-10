@@ -15,6 +15,7 @@ pub mod result;
 pub mod vm;
 
 pub use native_registry as native;
+pub use data_types::AsTypeStr;
 use result::Result;
 
 /// Checks if `superclass` is the superclass of `child_class`.

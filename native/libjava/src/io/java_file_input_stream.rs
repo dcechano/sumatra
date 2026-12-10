@@ -90,11 +90,11 @@ pub(crate) fn JAVA_IO_FILEINPUTSTREAM_is_regular_file0(
 pub(crate) fn JAVA_IO_FILEINPUTSTREAM_init_i_ds(
     vm: &mut VM,
     this: Option<ObjRef>,
-    _: Vec<Value>,
+    args: Vec<Value>,
 ) -> Result<Option<Value>> {
     println!(
         "[JAVA_IO_FILEINPUTSTREAM_init_ids] java_file_input_stream.rs is not setting the ID \
-        for FileInputStream.fd"
+        for FileInputStream.fd" 
     );
     Ok(None)
 }

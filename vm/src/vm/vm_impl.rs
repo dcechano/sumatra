@@ -140,13 +140,14 @@ impl VM {
         let op_code = &code.op_code;
         let indents = self.frames.len();
         // if name != "<clinit>" && name != "<init>" {
-        log::info!(
+        println!(
             "\n{}Executing method: {}{} in class: {}",
             "\t".repeat(indents),
             self.frame().method.name,
             self.frame().method.descriptor,
             self.frame().class.get_name()
         );
+
         //println!(
         //    "{}CURRENT STACK: {:?}",
         //    "\t".repeat(indents + 1),
@@ -162,17 +163,17 @@ impl VM {
         while let Some(code) = op_code.get(self.frame().pc) {
             //let name: &str = self.frame().method.name.as_ref();
             // if name != "<clinit>" && name != "<init>" {
-            //let mut class_name = self.frame().class.get_name();
-            //if self.frame().method.is_native() {
-            //    class_name = format!("[native] {}", class_name);
-            //}
-            //println!(
-            //    "{}{code:?}\t\t{}::{}{}",
-            //    "\t".repeat(indents),
-            //    class_name,
-            //    self.frame().method.name,
-            //    self.frame().method.descriptor
-            //);
+            let mut class_name = self.frame().class.get_name();
+            if self.frame().method.is_native() {
+                class_name = format!("[native] {}", class_name);
+            }
+            println!(
+                "{}{code:?}\t\t{}::{}{}",
+                "\t".repeat(indents),
+                class_name,
+                self.frame().method.name,
+                self.frame().method.descriptor
+            );
             // }
             match code {
                 Instruction::AaLoad => self.aaload()?,
